@@ -101,7 +101,13 @@ async def test_cancelled_stream_closes_the_encoder_stream(
                 pcm,
                 encoded,
                 [],
+<<<<<<< provider
                 PacingProfile.DEFAULT,
+||||||| upstream-base
+                PacingProfile.REALTIME,
+=======
+                PacingProfile.BUFFERED,
+>>>>>>> upstream-head
             )
         )
         await asyncio.wait_for(buffer_full.wait(), timeout=2)
