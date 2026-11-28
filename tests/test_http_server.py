@@ -1492,6 +1492,7 @@ async def test_independent_audio_startup_failure_returns_503(
         await client.close()
 
 
+<<<<<<< provider
 async def test_independent_audio_failure_after_headers_aborts_response(
     provider: MSXBridgeProvider,
     mass_mock: Mock,
@@ -1765,6 +1766,29 @@ async def test_queue_playlist_without_start_rotates_to_current(
     queue = _wire_queue(mass_mock, items)
     queue.current_index = 2
     server = MSXHTTPServer(provider, 0)
+||||||| upstream-base
+async def test_msx_playlist_playlist_endpoint(provider: MSXBridgeProvider, mass_mock: Mock) -> None:
+    """GET /msx/playlist/playlist/{id}.json should return playlist JSON."""
+    track = _make_track_mock()
+
+    async def _mock_playlist_tracks(*_args: object, **_kwargs: object) -> AsyncGenerator[Any, None]:
+        yield track
+
+    mass_mock.music.playlists.tracks = Mock(side_effect=lambda *_a, **_k: _mock_playlist_tracks())
+
+    server = MSXHTTPServer(provider, 0)
+=======
+async def test_msx_playlist_playlist_endpoint(provider: MSXBridgeProvider, mass_mock: Mock) -> None:
+    """GET /msx/playlist/playlist/{id}.json should return playlist JSON."""
+    track = _make_track_mock()
+
+    async def _mock_playlist_tracks(*_args: object, **_kwargs: object) -> AsyncGenerator[Any]:
+        yield track
+
+    mass_mock.music.playlists.tracks = Mock(side_effect=lambda *_a, **_k: _mock_playlist_tracks())
+
+    server = MSXHTTPServer(provider, 0)
+>>>>>>> upstream-head
     client = AiohttpTestClient(TestServer(server.app))
     await client.start_server()
     try:
