@@ -17,11 +17,23 @@ from music_assistant.providers.msx_bridge.provider import MSXBridgeProvider
 
 from .fakes import FakeMass
 
+<<<<<<< provider
 
 @pytest.fixture(autouse=True)
 def _reset_render_qr_cache() -> None:
     """Keep the memoized QR renderer isolated between tests."""
     render_qr.cache_clear()
+||||||| upstream-base
+async def _empty_async_gen() -> AsyncGenerator[Any, None]:
+    """Empty async generator for mocking AsyncGenerator return types."""
+    return
+    yield  # type: ignore[unreachable]  # pragma: no cover — makes it a generator
+=======
+async def _empty_async_gen() -> AsyncGenerator[Any]:
+    """Empty async generator for mocking AsyncGenerator return types."""
+    return
+    yield  # type: ignore[unreachable]  # pragma: no cover — makes it a generator
+>>>>>>> upstream-head
 
 
 @pytest.fixture
