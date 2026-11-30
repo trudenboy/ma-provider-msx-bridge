@@ -363,14 +363,25 @@ class MSXPlayer(Player):
             start_index = queue.current_index if queue and queue.current_index is not None else 0
             provider.notify_play_playlist(self.player_id, start_index, queue_id=source_id)
             return
+        duration = media.stream_duration or media.duration
         provider.notify_play_started(
             self.player_id,
             title=media.title,
             artist=media.artist,
             image_url=media.image_url,
+<<<<<<< provider
             duration=media.stream_duration or media.duration,
             next_action=f"execute:/api/next/{self.player_id}",
             prev_action=f"execute:/api/previous/{self.player_id}",
+||||||| upstream-base
+            duration=media.stream_duration or media.duration,
+            next_action=f"execute:/api/next/{self.protocol_id}",
+            prev_action=f"execute:/api/previous/{self.protocol_id}",
+=======
+            duration=None if duration is None else round(duration),
+            next_action=f"execute:/api/next/{self.protocol_id}",
+            prev_action=f"execute:/api/previous/{self.protocol_id}",
+>>>>>>> upstream-head
         )
 
     def _served_duration(self) -> float | None:
