@@ -77,6 +77,11 @@ class MSXPlayer(Player):
         return False
 
     @property
+    def requests_next_item(self) -> bool:
+        """Return True: the TV app asks for each next track itself when one ends."""
+        return True
+
+    @property
     def needs_poll(self) -> bool:
         """Return if the player needs to be polled for state updates."""
         return True
