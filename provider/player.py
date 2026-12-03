@@ -13,11 +13,21 @@ from music_assistant_models.enums import PlaybackState, PlayerFeature, PlayerTyp
 from music_assistant_models.errors import PlayerUnavailableError
 from music_assistant_models.player import DeviceInfo
 
+<<<<<<< provider
 from music_assistant.constants import (
     CONF_ENTRY_HTTP_PROFILE_DEFAULT_1,
     CONF_ENTRY_OUTPUT_CODEC_DEFAULT_MP3,
 )
 from music_assistant.models.player import Player, PlayerMedia
+||||||| upstream-base
+from music_assistant.constants import PlaybackQuality
+from music_assistant.models.player import PlayerMedia
+from music_assistant.models.player_protocol import PlayerProtocol
+=======
+from music_assistant.constants import PlaybackMethod, PlaybackQuality
+from music_assistant.models.player import PlayerMedia
+from music_assistant.models.player_protocol import PlayerProtocol
+>>>>>>> upstream-head
 
 if TYPE_CHECKING:
     from music_assistant_models.config_entries import ConfigEntry
@@ -75,6 +85,16 @@ class MSXPlayer(Player):
     def requires_flow_mode(self) -> bool:
         """MSX plays individual tracks — flow mode breaks progress tracking."""
         return False
+
+    @property
+    def playback_methods(self) -> set[PlaybackMethod]:
+        """Return track by track, as the TV app asks for each next track, and the continuous stream."""
+        return {PlaybackMethod.TRACK_BY_TRACK, PlaybackMethod.CONTINUOUS}
+
+    @property
+    def default_playback_method(self) -> PlaybackMethod:
+        """Return track by track, which keeps the progress of each track on the TV."""
+        return PlaybackMethod.TRACK_BY_TRACK
 
     @property
     def needs_poll(self) -> bool:
