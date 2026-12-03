@@ -72,11 +72,40 @@ class MSXPlayer(Player):
         self._accepted_position = False
 
     @property
+<<<<<<< provider
     def requires_flow_mode(self) -> bool:
         """MSX plays individual tracks — flow mode breaks progress tracking."""
         return False
 
     @property
+||||||| upstream-base
+    def requires_flow_mode(self) -> bool:
+        """MSX plays individual tracks — flow mode breaks progress tracking."""
+        return False
+
+    @property
+    def playback_methods(self) -> set[PlaybackMethod]:
+        """Return track by track, as the TV app asks for each next track, and the continuous stream."""
+        return {PlaybackMethod.TRACK_BY_TRACK, PlaybackMethod.CONTINUOUS}
+
+    @property
+    def default_playback_method(self) -> PlaybackMethod:
+        """Return track by track, which keeps the progress of each track on the TV."""
+        return PlaybackMethod.TRACK_BY_TRACK
+
+    @property
+=======
+    def playback_methods(self) -> set[PlaybackMethod]:
+        """Return track by track, as the TV app asks for each next track, and the continuous stream."""
+        return {PlaybackMethod.TRACK_BY_TRACK, PlaybackMethod.CONTINUOUS}
+
+    @property
+    def default_playback_method(self) -> PlaybackMethod:
+        """Return track by track, which keeps the progress of each track on the TV."""
+        return PlaybackMethod.TRACK_BY_TRACK
+
+    @property
+>>>>>>> upstream-head
     def needs_poll(self) -> bool:
         """Return if the player needs to be polled for state updates."""
         return True
