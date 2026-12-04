@@ -111,12 +111,24 @@ class AudioPipeline:
         headers: dict[str, str],
     ) -> web.StreamResponse:
         """Serve audio via independent ffmpeg stream."""
+<<<<<<< provider
         player_id = player.player_id
         audio_source = self.provider.mass.streams.get_stream(
             media,
             pcm_format,
             force_flow_mode=False,
         )
+||||||| upstream-base
+        player_id = player.protocol_id
+        audio_source = self.provider.mass.streams.get_stream(
+            media,
+            pcm_format,
+            force_flow_mode=False,
+        )
+=======
+        player_id = player.protocol_id
+        audio_source = self.provider.mass.streams.get_stream(media, pcm_format)
+>>>>>>> upstream-head
         output_plan = self.provider.mass.streams.audio.get_player_output_plan(
             player_id,
             pcm_format,
