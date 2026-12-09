@@ -12,7 +12,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Shipped Lokalise translations (`provider/translations/*.json`) for 12 languages so localization stays intact in the Music Assistant Community Catalog.
-- Added Community Catalog CI workflow (`.github/workflows/catalog.yml`) to validate manifest, dependencies, and server loading against `nightly`.
 - Added `provider/icon_dark.svg` and updated `provider/icon.svg` for proper light/dark theme contrast.
 - Passed `device_id` (`IdentifierType.UUID`) when registering MSX TV protocols to distinguish multiple clients on the same host.
 

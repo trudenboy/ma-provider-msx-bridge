@@ -13,10 +13,11 @@ from music_assistant_models.player import PlayerMedia
 from music_assistant_models.player_queue import PlayerQueue
 
 from music_assistant.constants import PlaybackMethod
-from provider.http_server import MSXHTTPServer
-from provider.player import MSXPlayer
-from provider.provider import MSXBridgeProvider
-from tests.providers.msx_bridge.factories import queue_item as make_queue_item
+from music_assistant.providers.msx_bridge.http_server import MSXHTTPServer
+from music_assistant.providers.msx_bridge.player import MSXPlayer
+from music_assistant.providers.msx_bridge.provider import MSXBridgeProvider
+
+from .factories import queue_item as make_queue_item
 
 # --- Initialization and properties ---
 
@@ -239,7 +240,7 @@ async def test_pause_accumulates_time(player: MSXPlayer) -> None:
     player._attr_elapsed_time = 10.0
     player._attr_elapsed_time_last_updated = 100.0
 
-    with patch("provider.player.time") as mock_time:
+    with patch("music_assistant.providers.msx_bridge.player.time") as mock_time:
         mock_time.time.return_value = 115.0
         await player.pause()
 
@@ -344,7 +345,7 @@ async def test_poll_updates_elapsed(player: MSXPlayer) -> None:
     player._attr_elapsed_time = 10.0
     player._attr_elapsed_time_last_updated = 200.0
 
-    with patch("provider.player.time") as mock_time:
+    with patch("music_assistant.providers.msx_bridge.player.time") as mock_time:
         mock_time.time.return_value = 205.0
         await player.poll()
 
@@ -603,7 +604,7 @@ async def test_poll_skips_when_ws_position_recent(player: MSXPlayer) -> None:
 
     _update_state_mock(player).reset_mock()
 
-    with patch("provider.player.time") as mock_time:
+    with patch("music_assistant.providers.msx_bridge.player.time") as mock_time:
         mock_time.time.return_value = 205.0
         mock_time.monotonic.return_value = 205.0  # only 5s since last WS (< 10s threshold)
         await player.poll()
@@ -620,7 +621,7 @@ async def test_poll_uses_wall_clock_when_ws_stale(player: MSXPlayer) -> None:
     player._attr_elapsed_time_last_updated = 200.0
     player._last_ws_position = 180.0  # 25s ago (monotonic)
 
-    with patch("provider.player.time") as mock_time:
+    with patch("music_assistant.providers.msx_bridge.player.time") as mock_time:
         mock_time.time.return_value = 205.0
         mock_time.monotonic.return_value = 205.0
         await player.poll()
@@ -637,7 +638,7 @@ async def test_poll_clamps_to_served_stream_duration(player: MSXPlayer) -> None:
     player._attr_elapsed_time_last_updated = 200.0
     player._last_ws_position = None
 
-    with patch("provider.player.time") as mock_time:
+    with patch("music_assistant.providers.msx_bridge.player.time") as mock_time:
         mock_time.time.return_value = 210.0
         await player.poll()
 
@@ -655,7 +656,7 @@ async def test_poll_ws_staleness_immune_to_wall_clock_jump(player: MSXPlayer) ->
     player._attr_playback_state = PlaybackState.PLAYING
     player._attr_elapsed_time = 30.0
 
-    with patch("provider.player.time") as mock_time:
+    with patch("music_assistant.providers.msx_bridge.player.time") as mock_time:
         mock_time.time.return_value = 200.0
         mock_time.monotonic.return_value = 1000.0
         player.update_position(42.0)

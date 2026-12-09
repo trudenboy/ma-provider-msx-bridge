@@ -10,7 +10,7 @@ import pytest
 from music_assistant.controllers.music.media.albums import AlbumsController
 from music_assistant.controllers.music.media.artists import ArtistsController
 from music_assistant.controllers.music.media.playlists import PlaylistController
-from provider.mappers import get_album_image_fallback
+from music_assistant.providers.msx_bridge.mappers import get_album_image_fallback
 
 from .factories import album as make_album
 from .factories import track as make_track
@@ -18,7 +18,7 @@ from .factories import track as make_track
 if TYPE_CHECKING:
     from aiohttp.test_utils import TestClient
 
-    from provider.provider import MSXBridgeProvider
+    from music_assistant.providers.msx_bridge.provider import MSXBridgeProvider
 
 
 @pytest.mark.parametrize(

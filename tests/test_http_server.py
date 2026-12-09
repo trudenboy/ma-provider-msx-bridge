@@ -42,17 +42,17 @@ from music_assistant.controllers.webserver.helpers.auth_middleware import (
     impersonated_user,
 )
 from music_assistant.models.media_capabilities import AudioSourceRefusedError
-from provider.audio_stream import (
+from music_assistant.providers.msx_bridge.audio_stream import (
     AudioPipeline,
     _collect_prebuffer,
     build_audio_params,
 )
-from provider.constants import PRE_BUFFER_BYTES
-from provider.http_server import MSXHTTPServer
-from provider.mappers import map_track_to_msx
-from provider.player import MSXPlayer
-from provider.provider import MSXBridgeProvider
-from provider.queue_handshake import queue_items_to_tracks
+from music_assistant.providers.msx_bridge.constants import PRE_BUFFER_BYTES
+from music_assistant.providers.msx_bridge.http_server import MSXHTTPServer
+from music_assistant.providers.msx_bridge.mappers import map_track_to_msx
+from music_assistant.providers.msx_bridge.player import MSXPlayer
+from music_assistant.providers.msx_bridge.provider import MSXBridgeProvider
+from music_assistant.providers.msx_bridge.queue_handshake import queue_items_to_tracks
 
 from .factories import album as make_album
 from .factories import artist as make_artist
@@ -294,7 +294,7 @@ async def test_stream_success(provider: MSXBridgeProvider, mass_mock: Mock) -> N
     try:
         chunks = [b"encoded-chunk-1", b"encoded-chunk-2"]
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=_async_iter(chunks),
         ):
             resp = await client.get(f"/stream/msx_test?token={token}")
@@ -1492,7 +1492,7 @@ async def test_msx_audio_does_not_hide_programming_errors(
     await client.start_server()
     try:
         with patch(
-            "provider.http_server.prepare_msx_audio",
+            "music_assistant.providers.msx_bridge.http_server.prepare_msx_audio",
             AsyncMock(side_effect=RuntimeError("programming defect")),
         ):
             response = await client.get(f"/msx/audio/msx_test?uri=library://track/1&token={token}")
@@ -1527,7 +1527,7 @@ async def test_independent_audio_startup_failure_returns_503(
 
     try:
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=failed_encoder(),
         ):
             response = await client.get(
@@ -1560,7 +1560,7 @@ async def test_independent_audio_failure_after_headers_aborts_response(
 
     try:
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=failed_encoder(),
         ):
             response = await client.get(
@@ -1734,7 +1734,7 @@ async def test_msx_audio_preserves_two_queued_builtin_items(
 
         for uri in (first_uri, second_uri):
             with patch(
-                "provider.audio_stream.get_ffmpeg_stream",
+                "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
                 return_value=_async_iter([b"encoded"]),
             ):
                 response = await client.get(
@@ -1781,7 +1781,7 @@ async def test_msx_audio_preserves_queued_library_items(
 
         for uri in (first_uri, second_uri, second_uri):
             with patch(
-                "provider.audio_stream.get_ffmpeg_stream",
+                "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
                 return_value=_async_iter([b"encoded"]),
             ):
                 response = await client.get(
@@ -1851,7 +1851,7 @@ async def test_queue_playlist_builtin_item_stays_playable(
         mass_mock.streams.get_stream = Mock(return_value=_async_iter([b"pcm"]))
         mass_mock.streams.resolve_stream_url = AsyncMock(side_effect=InvalidDataError("no session"))
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=_async_iter([b"encoded"]),
         ):
             resp = await client.get(f"{audio_url.path}?{audio_url.query}")
@@ -1899,7 +1899,7 @@ async def test_queue_playlist_duplicate_uri_selects_exact_item(
         mass_mock.streams.resolve_stream_url = AsyncMock(side_effect=InvalidDataError("no session"))
 
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=_async_iter([b"encoded"]),
         ):
             response = await client.get(f"{audio_urls[1].path}?{audio_urls[1].query}")
@@ -2025,7 +2025,7 @@ async def test_msx_audio_accepts_uri_from_the_group_leaders_queue(
         mass_mock.streams.get_stream = Mock(return_value=_async_iter([b"pcm"]))
         mass_mock.streams.resolve_stream_url = AsyncMock(side_effect=InvalidDataError("no session"))
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=_async_iter([b"encoded"]),
         ):
             resp = await client.get(
@@ -2058,7 +2058,7 @@ async def test_msx_audio_finds_a_uri_at_the_end_of_a_long_queue(
         mass_mock.streams.get_stream = Mock(return_value=_async_iter([b"pcm"]))
         mass_mock.streams.resolve_stream_url = AsyncMock(side_effect=InvalidDataError("no session"))
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=_async_iter([b"encoded"]),
         ):
             resp = await client.get(
@@ -2094,7 +2094,7 @@ async def test_msx_audio_accepts_queue_item_identity_without_media_item(
         mass_mock.streams.get_stream = Mock(return_value=_async_iter([b"pcm"]))
         mass_mock.streams.resolve_stream_url = AsyncMock(side_effect=InvalidDataError("no session"))
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=_async_iter([b"encoded"]),
         ):
             resp = await client.get(f"/msx/audio/msx_test?uri=radio-bare&token={token}")
@@ -2131,7 +2131,7 @@ async def test_msx_audio_queue_scan_skips_items_without_a_media_item(
         mass_mock.streams.get_stream = Mock(return_value=_async_iter([b"pcm"]))
         mass_mock.streams.resolve_stream_url = AsyncMock(side_effect=InvalidDataError("no session"))
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=_async_iter([b"encoded"]),
         ):
             resp = await client.get(
@@ -2184,7 +2184,7 @@ async def test_msx_audio_per_track_mode(provider: MSXBridgeProvider, mass_mock: 
 
         chunks = [b"encoded-chunk-1"]
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=_async_iter(chunks),
         ):
             resp = await client.get(f"/msx/audio/msx_test?uri=library://track/1&token={token}")
@@ -2214,7 +2214,7 @@ async def test_msx_audio_plays_queued_library_item_without_play_media(
         mass_mock.streams.resolve_stream_url = AsyncMock(side_effect=InvalidDataError("no session"))
 
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=_async_iter([b"encoded"]),
         ):
             resp = await client.get(f"/msx/audio/msx_test?uri=library://track/1&token={token}")
@@ -2273,7 +2273,7 @@ async def test_msx_audio_proxy_paces_output(
         mass_mock.streams.resolve_stream_url = AsyncMock(side_effect=InvalidDataError("no session"))
 
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=_async_iter([b"encoded"]),
         ) as ffmpeg_mock:
             resp = await client.get(f"/msx/audio/msx_test?uri=library://track/1&token={token}")
@@ -2306,7 +2306,7 @@ async def test_msx_audio_from_playlist_skips_ws(
         flag = "&from_playlist=1" if from_playlist else ""
         with (
             patch(
-                "provider.audio_stream.get_ffmpeg_stream",
+                "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
                 return_value=_async_iter([b"encoded-chunk-1"]),
             ),
             patch.object(provider, "notify_native_track_started") as clock_reset,
@@ -2355,7 +2355,7 @@ async def test_msx_audio_arms_wait_before_enqueue(
         mass_mock.player_queues.play_index.side_effect = _record_enqueue
 
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=_async_iter([b"encoded-chunk-1"]),
         ):
             resp = await client.get(f"/msx/audio/msx_test?uri=library://track/1&token={token}")
@@ -2992,7 +2992,7 @@ async def test_msx_audio_redirect_mode_falls_back_to_proxy(
         )
 
         with patch(
-            "provider.audio_stream.get_ffmpeg_stream",
+            "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
             return_value=_async_iter([b"encoded-chunk-1"]),
         ) as ffmpeg_stream:
             resp = await client.get(
@@ -3098,7 +3098,7 @@ async def test_native_queue_advances_without_authentication(
         for item in items:
             token = provider.get_stream_token("msx_test")
             with patch(
-                "provider.audio_stream.get_ffmpeg_stream",
+                "music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream",
                 return_value=_async_iter([item.queue_item_id.encode()]),
             ):
                 response = await client.get(

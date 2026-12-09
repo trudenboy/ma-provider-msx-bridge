@@ -14,7 +14,7 @@ from music_assistant.models.player import Player
 if TYPE_CHECKING:
     from music_assistant_models.player_queue import PlayerQueue
 
-    from provider.player import MSXPlayer
+    from music_assistant.providers.msx_bridge.player import MSXPlayer
 
 
 async def empty_async_generator() -> AsyncIterator[object]:

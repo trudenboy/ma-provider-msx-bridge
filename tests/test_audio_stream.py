@@ -14,13 +14,13 @@ from aiohttp.test_utils import TestClient, TestServer, make_mocked_request
 from music_assistant_models.player import PlayerMedia
 
 from music_assistant.controllers.streams.constants import PacingProfile
-from provider.audio_stream import build_audio_params
-from provider.constants import PRE_BUFFER_BYTES
-from provider.http_server import MSXHTTPServer
+from music_assistant.providers.msx_bridge.audio_stream import build_audio_params
+from music_assistant.providers.msx_bridge.constants import PRE_BUFFER_BYTES
+from music_assistant.providers.msx_bridge.http_server import MSXHTTPServer
 
 if TYPE_CHECKING:
-    from provider.player import MSXPlayer
-    from provider.provider import MSXBridgeProvider
+    from music_assistant.providers.msx_bridge.player import MSXPlayer
+    from music_assistant.providers.msx_bridge.provider import MSXBridgeProvider
 
 
 @pytest.mark.parametrize("codec", ["mp3", "aac", "flac"])
@@ -91,7 +91,7 @@ async def test_cancelled_stream_closes_the_encoder_stream(
 
     response = Mock()
     response.prepare = AsyncMock(side_effect=never_prepared)
-    with patch("provider.audio_stream.get_ffmpeg_stream", encoder):
+    with patch("music_assistant.providers.msx_bridge.audio_stream.get_ffmpeg_stream", encoder):
         stream_task = asyncio.create_task(
             server.audio.stream_with_prebuffer(
                 make_mocked_request("GET", "/msx/audio/msx_test"),

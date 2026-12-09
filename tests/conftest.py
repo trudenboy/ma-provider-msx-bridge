@@ -10,10 +10,10 @@ import pytest
 from aiohttp.test_utils import TestClient, TestServer
 from music_assistant_models.enums import PlayerType
 
-from provider.http_server import MSXHTTPServer
-from provider.party import render_qr
-from provider.player import MSXPlayer
-from provider.provider import MSXBridgeProvider
+from music_assistant.providers.msx_bridge.http_server import MSXHTTPServer
+from music_assistant.providers.msx_bridge.party import render_qr
+from music_assistant.providers.msx_bridge.player import MSXPlayer
+from music_assistant.providers.msx_bridge.provider import MSXBridgeProvider
 
 from .fakes import FakeMass, attach_tv
 

@@ -7,8 +7,8 @@ from unittest.mock import MagicMock
 import pytest
 from music_assistant_models.player import PlayerMedia
 
-from provider.mappers import PlaylistTrack, map_tracks_to_msx_playlist
-from provider.provider import MSXBridgeProvider
+from music_assistant.providers.msx_bridge.mappers import PlaylistTrack, map_tracks_to_msx_playlist
+from music_assistant.providers.msx_bridge.provider import MSXBridgeProvider
 
 
 def _mock_provider() -> MSXBridgeProvider:

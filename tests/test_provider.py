@@ -10,13 +10,13 @@ from music_assistant_models.enums import MediaType
 from music_assistant_models.errors import InvalidDataError
 from music_assistant_models.player import PlayerMedia
 
-from provider.player import MSXPlayer
-from provider.provider import MSXBridgeProvider
+from music_assistant.providers.msx_bridge.player import MSXPlayer
+from music_assistant.providers.msx_bridge.provider import MSXBridgeProvider
 
 
 async def test_handle_async_init(provider: MSXBridgeProvider) -> None:
     """handle_async_init should create an MSXHTTPServer and start it."""
-    with patch("provider.provider.MSXHTTPServer") as mock_server_cls:
+    with patch("music_assistant.providers.msx_bridge.provider.MSXHTTPServer") as mock_server_cls:
         mock_server = AsyncMock()
         mock_server_cls.return_value = mock_server
 
@@ -42,7 +42,7 @@ async def test_handle_async_init_default_port(mass_mock: Mock, manifest_mock: Mo
 
     prov = MSXBridgeProvider(mass_mock, manifest_mock, config, set())
 
-    with patch("provider.provider.MSXHTTPServer") as mock_server_cls:
+    with patch("music_assistant.providers.msx_bridge.provider.MSXHTTPServer") as mock_server_cls:
         mock_server = AsyncMock()
         mock_server_cls.return_value = mock_server
 
@@ -148,7 +148,7 @@ def test_on_player_activity_uses_monotonic_clock(provider: MSXBridgeProvider) ->
     right after boot) instantly ages every player past the idle cutoff and
     mass-unregisters them mid-session.
     """
-    with patch("provider.provider.time") as mock_time:
+    with patch("music_assistant.providers.msx_bridge.provider.time") as mock_time:
         mock_time.monotonic.return_value = 1234.0
         provider.on_player_activity("msx_x")
 

@@ -13,7 +13,7 @@ from music_assistant_models.queue_item import QueueItem
 
 from music_assistant.controllers.player_queues import PlayerQueuesController
 from music_assistant.controllers.player_queues.state import PlayerQueueData, SleepTimerTarget
-from provider.player import MSXPlayer
+from music_assistant.providers.msx_bridge.player import MSXPlayer
 
 from .fakes import serve_active_queue
 
