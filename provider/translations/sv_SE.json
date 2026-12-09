@@ -1,0 +1,30 @@
+{
+  "config_entries": {
+    "group_stream_mode": {
+      "description": "Hur ljudet når tv-apparaterna. ”MA Streamserver” omdirigerar tv-apparaterna direkt och rekommenderas. ”Independent” proxar en separat lokal ffmpeg-ström för kompatibilitet. Omdirigering växlar automatiskt till Independent när en direkt URL inte kan lösas.",
+      "label": "Läge för strömleverans",
+      "options": {
+        "independent": "Oberoende lokal proxy (kompatibilitet)",
+        "redirect": "MA Streamserver (rekommenderas)"
+      }
+    },
+    "http_port": {
+      "description": "Port för MSX HTTP-server.",
+      "label": "HTTP-serverport"
+    },
+    "player_idle_timeout": {
+      "description": "Visa en MSX-spelare som otillgänglig efter så här många minuters inaktivitet, tills tv-apparaten ansluter igen.",
+      "label": "Tomgångstidsgräns för spelare (minuter)"
+    },
+    "show_stop_notification": {
+      "description": "Visa ett informationsmeddelande när MSX-uppspelning har stoppats från MA.",
+      "label": "Visa meddelande om att uppspelningen har stoppats"
+    }
+  },
+  "manifest": {
+    "description": "Strömma musik till smarta tv-apparater via Media Station X"
+  },
+  "errors": {
+    "player_offline": "MSX TV {0} är frånkopplad."
+  }
+}

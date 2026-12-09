@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-09
+
+### Added
+
+- Shipped Lokalise translations (`provider/translations/*.json`) for 12 languages so localization stays intact in the Music Assistant Community Catalog.
+- Added `provider/icon_dark.svg` and updated `provider/icon.svg` for proper light/dark theme contrast.
+- Passed `device_id` (`IdentifierType.UUID`) when registering MSX TV protocols to distinguish multiple clients on the same host.
+
+### Changed
+
+- Migrated `MSXPlayer` to Music Assistant 2.11's `PlayerProtocol` architecture (`protocol_id`, `playback_methods`, `default_playback_method`, `requests_next_item`, `playable_formats`, `default_playback_quality`, `on_detach`/`on_remove`, `discover_players`, and `wants_protocol()`).
+- Updated audio streaming to use `player.output_codec`, core `pacing_profile(media.media_type)`, and pass through `AudioSourceRefusedError`.
+- Rounded fractional track and stream durations consistently for MSX display and navigation.
+- Updated `provider/manifest.json` (`documentation` pointed to `https://trudenboy.github.io/ma-provider-msx-bridge/`, `codeowners` normalized to `["@trudenboy"]`).
+- Synced workflow wrappers, lint rules, and agent guidance from `ma-provider-tools`.
+
 ## [1.6.5] - 2026-10-15
 
 ### Fixed

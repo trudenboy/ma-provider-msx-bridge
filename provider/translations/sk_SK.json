@@ -1,0 +1,30 @@
+{
+  "config_entries": {
+    "group_stream_mode": {
+      "description": "Ako sa zvuk dostane do televízorov. 'MA Streamserver' presmeruje televízory priamo a je odporúčaný. 'Nezávislý' preposiela samostatný lokálny ffmpeg stream kvôli kompatibilite. Presmerovanie sa automaticky prepne na Nezávislý režim, ak sa priamu URL nepodarí zistiť.",
+      "label": "Režim doručovania streamu",
+      "options": {
+        "independent": "Nezávislá lokálna proxy (kompatibilita)",
+        "redirect": "MA Streamserver (odporúčané)"
+      }
+    },
+    "http_port": {
+      "description": "Port servera HTTP pre MSX.",
+      "label": "Port servera HTTP"
+    },
+    "player_idle_timeout": {
+      "description": "Zrušiť registráciu prehrávačov MSX po tomto počte minút bez aktivity.",
+      "label": "Časový limit nečinnosti prehrávača (minúty)"
+    },
+    "show_stop_notification": {
+      "description": "Zobraziť informačné upozornenie po zastavení prehrávania MSX z MA.",
+      "label": "Zobraziť upozornenie o zastavení prehrávania"
+    }
+  },
+  "manifest": {
+    "description": "Streamujte hudbu do inteligentných televízorov cez Media Station X"
+  },
+  "errors": {
+    "player_offline": "Televízor MSX {0} je offline."
+  }
+}

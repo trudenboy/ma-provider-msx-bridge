@@ -29,7 +29,7 @@ mount_sources() {
         copy)
             rm -rf "$provider_dest" "$tests_dest"
             mkdir -p "$provider_dest" "$tests_dest"
-            rsync -a --delete "$REPO_ROOT/provider/" "$provider_dest/"
+            rsync -a --delete --exclude=translations/ "$REPO_ROOT/provider/" "$provider_dest/"
             rsync -a --delete --exclude=standalone/ "$REPO_ROOT/tests/" "$tests_dest/"
             ;;
         *)
@@ -136,7 +136,8 @@ run_lint() {
         mapfile -t files < <(
             git ls-files --cached --others --exclude-standard -- \
                 "music_assistant/providers/$PROVIDER_DOMAIN" \
-                "tests/providers/$PROVIDER_DOMAIN"
+                "tests/providers/$PROVIDER_DOMAIN" \
+                ":!music_assistant/providers/$PROVIDER_DOMAIN/translations/**"
         )
         # These hooks regenerate repository-wide artifacts unrelated to the mounted provider.
         UV_NO_SYNC=1 SKIP=gen_requirements_all,build_translations_source pre-commit run --files "${files[@]}"

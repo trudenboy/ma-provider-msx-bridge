@@ -1,0 +1,30 @@
+{
+  "config_entries": {
+    "group_stream_mode": {
+      "description": "Hoe je audio naar gegroepeerde spelers wilt streamen. 'Onafhankelijk' maakt aparte streams per tv (meer CPU-gebruik, geen synchronisatie). 'Gedeelde buffer' gebruikt één ffmpeg-proces voor alle leden van de groep (minder CPU-gebruik, betere synchronisatie).",
+      "label": "Groepsstreammodus",
+      "options": {
+        "independent": "Onafhankelijk (standaard) - elke tv heeft zijn eigen stream.",
+        "redirect": "MA Streamserver - stuur tv's rechtstreeks door naar Music Assistant"
+      }
+    },
+    "http_port": {
+      "description": "Poort voor de MSX HTTP-server.",
+      "label": "HTTP-serverpoort"
+    },
+    "player_idle_timeout": {
+      "description": "Verwijder registratie van MSX-spelers na dit aantal minuten inactiviteit.",
+      "label": "Time-out voor inactiviteit van de speler (minuten)"
+    },
+    "show_stop_notification": {
+      "description": "Toon een bevestigingsvenster op MSX wanneer je het afspelen vanuit MA stopt.",
+      "label": "Toon melding voordat de speler wordt gesloten"
+    }
+  },
+  "manifest": {
+    "description": "Stream muziek naar smart-tv's via Media Station X"
+  },
+  "errors": {
+    "player_offline": "MSX TV {0} is offline."
+  }
+}
