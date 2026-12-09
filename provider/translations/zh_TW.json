@@ -1,0 +1,30 @@
+{
+  "config_entries": {
+    "group_stream_mode": {
+      "description": "音訊傳送至電視的方式。'MA Streamserver' 可直接重新導向電視，為建議選項。'獨立' 則透過代理本地獨立的 ffmpeg 串流以提升相容性。當無法解析直接網址時，重新導向會自動回退至獨立模式。",
+      "label": "串流傳送模式",
+      "options": {
+        "independent": "獨立本地代理（相容性）",
+        "redirect": "MA 串流伺服器（建議）"
+      }
+    },
+    "http_port": {
+      "description": "MSX HTTP 伺服器通訊埠。",
+      "label": "HTTP 伺服器連接埠"
+    },
+    "player_idle_timeout": {
+      "description": "若 MSX 播放器在此指定的分鐘數內無活動，則顯示為無法使用，直到其電視再次連線為止。",
+      "label": "播放器閒置逾時（分鐘）"
+    },
+    "show_stop_notification": {
+      "description": "從 MA 停止 MSX 播放後，顯示資訊通知。",
+      "label": "顯示播放停止通知"
+    }
+  },
+  "manifest": {
+    "description": "透過 Media Station X 將音樂串流至智慧型電視"
+  },
+  "errors": {
+    "player_offline": "MSX TV {0} 已離線。"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "config_entries": {
+    "group_stream_mode": {
+      "description": "Cómo llega el audio a los televisores. «MA Streamserver» redirige los televisores directamente y es la opción recomendada. «Independent» utiliza un flujo local independiente de ffmpeg como alternativa de compatibilidad. La opción «Redirect» cambia automáticamente a «Independent» cuando no se puede resolver una URL directa.",
+      "label": "Modo de entrega de la transmisión",
+      "options": {
+        "independent": "Proxy local independiente (compatibilidad)",
+        "redirect": "Servidor de streaming de MA (recomendado)"
+      }
+    },
+    "http_port": {
+      "description": "Puerto del servidor HTTP de MSX.",
+      "label": "Puerto del servidor HTTP"
+    },
+    "player_idle_timeout": {
+      "description": "Mostrar un reproductor MSX como no disponible tras este número de minutos sin actividad, hasta que vuelva a conectarse su televisor.",
+      "label": "Tiempo de espera por inactividad del reproductor (minutos)"
+    },
+    "show_stop_notification": {
+      "description": "Mostrar un aviso informativo cuando se detenga la reproducción de MSX desde MA.",
+      "label": "Mostrar notificación cuando se detenga la reproducción"
+    }
+  },
+  "manifest": {
+    "description": "Transmitir música a televisores inteligentes mediante Media Station X"
+  },
+  "errors": {
+    "player_offline": "El televisor MSX {0} no está conectado."
+  }
+}

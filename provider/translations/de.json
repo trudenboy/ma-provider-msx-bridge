@@ -1,0 +1,30 @@
+{
+  "config_entries": {
+    "group_stream_mode": {
+      "description": "So gelangen die Audiodaten zu den Fernsehern. „MA Streamserver“ leitet die Fernseher direkt weiter und wird empfohlen. „Independent“ leitet aus Kompatibilitätsgründen einen separaten lokalen FFmpeg-Stream weiter. Die Weiterleitung weicht automatisch auf „Independent“ aus, wenn eine direkte URL nicht aufgelöst werden kann.",
+      "label": "Streaming-Übertragungsmodus",
+      "options": {
+        "independent": "Unabhängiger lokaler Proxy (Kompatibilität)",
+        "redirect": "MA Streamserver (empfohlen)"
+      }
+    },
+    "http_port": {
+      "description": "Port für den MSX-HTTP-Server.",
+      "label": "HTTP-Server-Port"
+    },
+    "player_idle_timeout": {
+      "description": "Zeige ein MSX-Wiedergabegerät nach so und so vielen Minuten ohne Aktivität als „nicht verfügbar“ an, bis seine TV-Verbindung wiederhergestellt ist.",
+      "label": "Zeitlimit bei Inaktivität des Wiedergabegeräts (Minuten)"
+    },
+    "show_stop_notification": {
+      "description": "Nach dem Stoppen der MSX-Wiedergabe von MA aus wird eine Informationsmeldung angezeigt.",
+      "label": "Benachrichtigung über Wiedergabestopp anzeigen"
+    }
+  },
+  "manifest": {
+    "description": "Musik über Media Station X auf Smart-TVs streamen"
+  },
+  "errors": {
+    "player_offline": "MSX TV {0} ist offline."
+  }
+}

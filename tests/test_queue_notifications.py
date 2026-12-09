@@ -7,7 +7,7 @@ from unittest.mock import Mock, call, patch
 from music_assistant_models.player import PlayerMedia
 from music_assistant_models.player_queue import PlayerQueue
 
-from music_assistant.providers.msx_bridge.player import MSXPlayer
+from provider.player import MSXPlayer
 
 
 async def test_queue_track_changes_reload_playlist_at_current_index(

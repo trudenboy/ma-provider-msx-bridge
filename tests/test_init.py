@@ -6,16 +6,16 @@ from unittest.mock import Mock
 
 from music_assistant_models.enums import ConfigEntryType, PlayerFeature, ProviderFeature
 
-from music_assistant.providers.msx_bridge import setup
-from music_assistant.providers.msx_bridge.constants import (
+from provider import setup
+from provider.constants import (
     CONF_GROUP_STREAM_MODE,
     CONF_HTTP_PORT,
     DEFAULT_HTTP_PORT,
     GROUP_STREAM_MODE_INDEPENDENT,
     GROUP_STREAM_MODE_REDIRECT,
 )
-from music_assistant.providers.msx_bridge.player import MSXPlayer
-from music_assistant.providers.msx_bridge.provider import MSXBridgeProvider
+from provider.player import MSXPlayer
+from provider.provider import MSXBridgeProvider
 
 
 async def test_setup_returns_provider(

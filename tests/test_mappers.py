@@ -17,7 +17,7 @@ from music_assistant_models.media_items import (
     UniqueList,
 )
 
-from music_assistant.providers.msx_bridge.mappers import (
+from provider.mappers import (
     get_album_image_fallback,
     map_album_to_msx,
     map_artist_to_msx,
@@ -26,7 +26,7 @@ from music_assistant.providers.msx_bridge.mappers import (
     msx_list_page,
     sort_album_tracks,
 )
-from music_assistant.providers.msx_bridge.provider import MSXBridgeProvider
+from provider.provider import MSXBridgeProvider
 
 
 def test_dynamic_playlist_starts_its_managed_queue() -> None:

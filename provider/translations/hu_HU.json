@@ -1,0 +1,30 @@
+{
+  "config_entries": {
+    "group_stream_mode": {
+      "description": "Hogyan jut el a hang a TV-készülékekhez. Az „MA streamszerver” közvetlenül átirányítja a TV-ket, ez az ajánlott. A „Független” mód a kompatibilitás érdekében külön helyi ffmpeg-streamet továbbít proxyként. Az átirányítás automatikusan a Független módra vált, ha a közvetlen URL nem oldható fel.",
+      "label": "Stream-továbbítási mód",
+      "options": {
+        "independent": "Független helyi proxy (kompatibilitás)",
+        "redirect": "MA streamszerver (ajánlott)"
+      }
+    },
+    "http_port": {
+      "description": "Az MSX HTTP szerver portja.",
+      "label": "HTTP szerver port"
+    },
+    "player_idle_timeout": {
+      "description": "Az MSX lejátszót nem elérhetőként jeleníti meg, ha ennyi percig nem volt aktivitás, egészen addig, amíg a TV újra csatlakozik.",
+      "label": "Lejátszó tétlenségi időkorlát (perc)"
+    },
+    "show_stop_notification": {
+      "description": "Tájékoztató üzenet megjelenítése, miután az MSX lejátszását az MA-ból leállították.",
+      "label": "Értesítés megjelenítése a lejátszás leállításakor"
+    }
+  },
+  "manifest": {
+    "description": "Zene streamelése okostévékre a Media Station X-en keresztül"
+  },
+  "errors": {
+    "player_offline": "A(z) {0} MSX TV nem elérhető."
+  }
+}

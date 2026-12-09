@@ -1,0 +1,30 @@
+{
+  "config_entries": {
+    "group_stream_mode": {
+      "description": "„Način na koji zvuk stiže do televizora. „MA Streamserver” direktno preusmerava televizore i to je preporučena opcija. „Nezavisni” (Independent) proksi koristi zaseban lokalni ffmpeg strim radi kompatibilnosti. Preusmeravanje se automatski vraća na „Nezavisni” ako direktan URL ne može da se razreši.",
+      "label": "Režim isporuke strima",
+      "options": {
+        "independent": "Nezavisni lokalni proksi (kompatibilnost)",
+        "redirect": "MA Streamserver (preporučeno)"
+      }
+    },
+    "http_port": {
+      "description": "Port za MSX HTTP server.",
+      "label": "Port HTTP servera"
+    },
+    "player_idle_timeout": {
+      "description": "Prikaži MSX plejer kao nedostupan nakon ovoliko minuta neaktivnosti, dok se njegov TV ponovo ne poveže.",
+      "label": "Vreme isteka neaktivnosti plejera (u minutima)"
+    },
+    "show_stop_notification": {
+      "description": "Prikaži informativno obaveštenje nakon što se MSX reprodukcija zaustavi iz MA.",
+      "label": "Prikaži obaveštenje o zaustavljenoj reprodukciji"
+    }
+  },
+  "manifest": {
+    "description": "Strimujte muziku na pametne televizore preko aplikacije Media Station X"
+  },
+  "errors": {
+    "player_offline": "MSX TV {0} je van mreže."
+  }
+}
