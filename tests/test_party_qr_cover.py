@@ -22,6 +22,7 @@ from music_assistant_models.media_items import MediaItemImage
 from PIL import Image
 
 from music_assistant.helpers.util import join_task
+from music_assistant.providers.msx_bridge import party as party_module
 from music_assistant.providers.msx_bridge.http_server import MSXHTTPServer
 from music_assistant.providers.msx_bridge.mappers import PlaylistTrack, map_tracks_to_msx_playlist
 from music_assistant.providers.msx_bridge.party import (
@@ -30,7 +31,6 @@ from music_assistant.providers.msx_bridge.party import (
     stamp_qr_on_cover,
 )
 from music_assistant.providers.msx_bridge.provider import MSXBridgeProvider
-from provider import party as party_module
 from tests.common import collect_loop_errors
 
 JOIN_URL = "http://ma.local:8095/?join=ABC123"

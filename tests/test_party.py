@@ -11,8 +11,8 @@ import pytest
 import segno
 from PIL import Image
 
+from music_assistant.providers.msx_bridge import party as party_module
 from music_assistant.providers.msx_bridge.party import render_qr, stamp_qr_on_cover
-from provider import party as party_module
 
 if TYPE_CHECKING:
     from aiohttp.test_utils import TestClient
