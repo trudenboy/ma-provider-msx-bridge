@@ -5,6 +5,7 @@ description = "MSX Bridge provider for Music Assistant"
 requires-python = ">=3.14"
 dynamic = ["version"]
 dependencies = [
+  "segno==1.6.6",
 ]
 
 [project.optional-dependencies]
@@ -45,7 +46,7 @@ filterwarnings = [
 
 [tool.codespell]
 # >>> ma-provider-tools sync (codespell skip) — DO NOT EDIT >>>
-skip = "*.js,*.svg,.github/instructions/music-assistant-standards.instructions.md,tests/providers/tidal/fixtures/**,NOTICE,docs-site/package-lock.json"
+skip = "*.js,*.svg,.github/instructions/music-assistant-standards.instructions.md,tests/providers/dr_lyd/fixtures/**,tests/providers/tidal/fixtures/**,NOTICE,docs-site/package-lock.json,provider/translations/*.json"
 # <<< ma-provider-tools sync (codespell skip) <<<
 
 # >>> ma-provider-tools sync (mypy) — DO NOT EDIT >>>
