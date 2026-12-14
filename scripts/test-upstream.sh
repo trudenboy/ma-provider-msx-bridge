@@ -139,8 +139,9 @@ run_lint() {
                 "tests/providers/$PROVIDER_DOMAIN" \
                 ":!music_assistant/providers/$PROVIDER_DOMAIN/translations/**"
         )
-        # These hooks regenerate repository-wide artifacts unrelated to the mounted provider.
-        UV_NO_SYNC=1 SKIP=gen_requirements_all,build_translations_source pre-commit run --files "${files[@]}"
+        # These hooks regenerate repository-wide artifacts unrelated to the mounted
+        # provider, or reject a community-catalog provider mounted back into the server.
+        UV_NO_SYNC=1 SKIP=gen_requirements_all,build_translations_source,check_moved_providers pre-commit run --files "${files[@]}"
     )
 }
 

@@ -4,9 +4,9 @@ Documentation for the MSX Bridge provider for [Music Assistant](https://music-as
 
 ## Quick Links
 
-- [Configuration](configuration.md) — token and provider settings
-- [Development](development.md) — dev setup, tests, branches
+- [Configuration](configuration.md) — HTTP port, per-player codec, idle timeout, stream delivery
+- [Development](development.md) — dev setup, tests, compatibility gate, branches
 
 ## Known issues
 
-- Skipping ahead on the TV to a part of the track that has not loaded yet has not been tested and may not work.
+- Square cover art can be stretched to 16:9 as the playback background ([#328](https://github.com/trudenboy/ma-provider-msx-bridge/issues/328)).

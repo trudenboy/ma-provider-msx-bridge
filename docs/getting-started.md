@@ -11,12 +11,17 @@
 
 ## Installation
 
+Install **MSX Bridge** from the Music Assistant Community Catalog. Existing
+in-tree installations are migrated automatically when Music Assistant updates.
+
+For a development checkout:
+
 ```bash
 # 1. Clone the provider
-git clone https://github.com/trudenboy/msx-music-assistant.git
+git clone https://github.com/trudenboy/ma-provider-msx-bridge.git
 
 # 2. Create the venv, MA checkout, dependencies, and provider symlink
-cd msx-music-assistant
+cd ma-provider-msx-bridge
 ./scripts/setup.sh
 
 # 3. Start the MA server (provider auto-loads)
@@ -59,5 +64,5 @@ If the TV connected successfully, it will appear as a player in Music Assistant 
 ## See Also
 
 - [Architecture](architecture.md) — how the provider and TV communicate
-- [Configuration](configuration.md) — change port, audio format, timeout settings
+- [Configuration](configuration.md) — change port, audio codec, timeout settings
 - [Development](development.md) — run tests, lint, contribute code

@@ -68,11 +68,10 @@ MA Queue ←→ MSX Playlist
 [Track 3]    [Track 3]
 ```
 
-When you change track in MA UI:
-1. MA sends WebSocket message to MSX
-2. MSX plugin receives `goto_index` command
-3. MSX player jumps to correct track
-4. Audio stream switches seamlessly
+When the selected track changes in Music Assistant, the queue playlist is
+reloaded rotated so the selected item is at index 0, while the WebSocket
+channel sends the matching `play`/`seek` metadata. Native audio requests
+suppress duplicate playlist notifications through the queue handshake.
 
 ### Features
 
@@ -83,26 +82,14 @@ When you change track in MA UI:
 
 ---
 
-## Bidirectional WebSocket Sync (🚧 In Development)
+## Bidirectional WebSocket Sync
 
 Real-time synchronization between MA UI and MSX player state.
 
-### Planned Features
-
-- **Position Tracking** — Playback position displayed in MA UI in real-time
-- **Pause/Resume Sync** — Pause on TV reflects in MA and vice versa
-- **Real-time Updates** — Instant notifications without polling
-
-### Current State
-
-Currently implemented:
-- MA → MSX: Play, Stop, Pause commands
-- MA → MSX: Track change notifications
-- MSX → MA: Player registration
-
-In development:
-- MSX → MA: Position updates
-- MSX → MA: Playback state changes
+- MA → MSX: `play`, `stop`, `pause`, `resume`, `playlist`, `seek`, `clock_reset`, `state_sync`
+- MSX → MA: `position`, `pause`, `resume` reports
+- Position reports override wall-clock elapsed time briefly for accurate progress
+- Pause/resume initiated by the TV is reflected back in Music Assistant without echo loops
 
 ---
 

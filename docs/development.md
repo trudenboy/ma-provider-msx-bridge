@@ -11,10 +11,10 @@
 
 ```bash
 # Clone the provider
-git clone https://github.com/trudenboy/msx-music-assistant.git
+git clone https://github.com/trudenboy/ma-provider-msx-bridge.git
 
 # Create the venv, MA checkout, dependencies, and provider symlink
-cd msx-music-assistant
+cd ma-provider-msx-bridge
 ./scripts/setup.sh
 ```
 
@@ -60,27 +60,25 @@ volume actions, repeated initialization, and connection cleanup without a device
 
 | File | Covers |
 |------|--------|
+| `test_audio_stream.py` | Independent ffmpeg stream proxy, pacing, and cleanup |
 | `test_http_server.py` | HTTP routes, responses, and error cases |
-| `test_player.py` | MSXPlayer state machine, media events, seek/pause |
-| `test_provider.py` | Provider lifecycle, player registration, config migration |
-| `test_playlist.py` | MSX native playlist endpoints |
-| `test_init.py` | Config entry setup and capabilities |
-| `test_models.py` | Pydantic model validation |
+| `test_library_contracts.py` | Music Assistant library API contracts |
 | `test_mappers.py` | MA → MSX JSON mappers |
+| `test_models.py` | Pydantic model validation |
+| `test_native_completion.py` | Native decoder completion and repeat semantics |
+| `test_party_qr_cover.py` | Party QR endpoints and cover compositor |
+| `test_player.py` | MSXPlayer state machine, media events, seek/pause |
+| `test_playlist.py` | MSX native playlist endpoints |
+| `test_provider.py` | Provider lifecycle, player registration, protocol wiring |
+| `test_queue_notifications.py` | Queue and WebSocket notification suppression |
+| `test_init.py` | Config entry setup and capabilities |
 
 ## Linting & Type Checking
 
 ```bash
-source ../ma-server/.venv/bin/activate
-cd ../ma-server
-
-# Lint + format check + type check (all-in-one via pre-commit)
-pre-commit run --all-files
-
-# Individual tools
-ruff check provider/ tests/
-ruff format --check provider/ tests/
-mypy provider/ --ignore-missing-imports
+./scripts/test-upstream.sh lint
+./scripts/test-upstream.sh type
+./scripts/test-upstream.sh all
 ```
 
 ## Code Standards

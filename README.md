@@ -20,10 +20,12 @@ English | [Русский](README.ru.md)
 
 ## Quick Start
 
+Install **MSX Bridge** from the Music Assistant Community Catalog, or set up a development checkout:
+
 ```bash
 # Clone and set up the development environment
-git clone https://github.com/trudenboy/msx-music-assistant.git
-cd msx-music-assistant
+git clone https://github.com/trudenboy/ma-provider-msx-bridge.git
+cd ma-provider-msx-bridge
 ./scripts/setup.sh
 
 # Start the MA server
@@ -51,7 +53,7 @@ Then open the MSX app → **Settings → Start Parameter** → enter `http://<SE
 | [Getting Started](docs/getting-started.md) | Installation, TV setup, first steps |
 | [Architecture](docs/architecture.md) | Provider structure, navigation flow, audio pipeline, WebSocket protocol |
 | [API Reference](docs/api.md) | All HTTP endpoints — MSX, audio, REST API, playback control |
-| [Configuration](docs/configuration.md) | Port, output format, idle timeout, stream delivery |
+| [Configuration](docs/configuration.md) | Port, output codec, idle timeout, stream delivery |
 | [Development](docs/development.md) | Dev setup, tests, linting, commit format |
 | [Contributing](docs/contributing.md) | Bug reports, feature requests, pull requests |
 | [Testing](docs/testing.md) | Running tests locally, CI pipeline, coverage |
