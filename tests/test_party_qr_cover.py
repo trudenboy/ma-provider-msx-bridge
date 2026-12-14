@@ -135,7 +135,9 @@ def test_stamp_qr_on_cover_composites() -> None:
     assert img.convert("RGB").getpixel((10, 10)) == (0, 0, 0)
     # bottom-right quadrant contains white QR quiet-zone pixels
     quadrant = img.convert("RGB").crop((100, 100, 200, 200))
-    assert any(px == (255, 255, 255) for px in list(quadrant.getdata()))
+    colors = quadrant.getcolors(maxcolors=quadrant.width * quadrant.height)
+    assert colors is not None
+    assert any(color == (255, 255, 255) for _, color in colors)
 
 
 def test_stamp_qr_on_cover_resizes_large_cover() -> None:

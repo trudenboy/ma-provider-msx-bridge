@@ -113,5 +113,5 @@ See [Architecture — WebSocket Protocol](architecture.md#websocket-protocol) fo
 ## See Also
 
 - [Architecture](architecture.md) — how endpoints are wired to MA internals
-- [Configuration](configuration.md) — port, output format, and other settings
-- [Web Player](web-player.md) — browser client that consumes these endpoints
+- [Configuration](configuration.md) — port, output codec, and other settings
+- [Web Player](web-player.md) — removed from this provider; see the standalone Web Kiosk provider
