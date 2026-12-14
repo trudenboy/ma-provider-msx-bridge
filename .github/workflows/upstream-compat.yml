@@ -23,8 +23,50 @@ jobs:
         with:
           enable-cache: true
           python-version: "3.14"
-      - name: Install audio test dependency
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      # Static ffmpeg from GitHub releases, cached across runs: the Ubuntu apt
+      # mirror on the runners stalled the install for 15 minutes several times.
+      - name: Restore ffmpeg
+        id: ffmpeg-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ffmpeg-static
+          key: ffmpeg-static-${{ runner.os }}-${{ runner.arch }}-n8.1-gpl
+      - name: Install ffmpeg
+        timeout-minutes: 15
+        env:
+          FFMPEG_CACHE_HIT: ${{ steps.ffmpeg-cache.outputs.cache-hit }}
+        run: |
+          dir="$HOME/.cache/ffmpeg-static"
+          if [ "$FFMPEG_CACHE_HIT" != "true" ] || [ ! -x "$dir/ffmpeg" ]; then
+            asset="ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz"
+            base="https://github.com/BtbN/FFmpeg-Builds/releases/download/latest"
+            work="$(mktemp -d)"
+            ok=false
+            for attempt in 1 2 3; do
+              if curl -fsSL --retry 3 --max-time 300 -o "$work/$asset" "$base/$asset" \
+                && curl -fsSL --retry 3 --max-time 60 -o "$work/checksums.sha256" "$base/checksums.sha256" \
+                && (cd "$work" && grep " $asset\$" checksums.sha256 | sha256sum -c -); then
+                ok=true
+                break
+              fi
+              echo "::warning::static ffmpeg download attempt ${attempt} failed"
+              sleep 10
+            done
+            if [ "$ok" = true ]; then
+              mkdir -p "$dir"
+              tar -xJf "$work/$asset" -C "$work"
+              cp "$work"/ffmpeg-*/bin/ffmpeg "$work"/ffmpeg-*/bin/ffprobe "$dir/"
+            else
+              echo "::warning::static ffmpeg unavailable, falling back to apt"
+              apt_opts=(-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30)
+              timeout 180 sudo apt-get "${apt_opts[@]}" update \
+                && timeout 300 sudo apt-get "${apt_opts[@]}" install -y --no-install-recommends ffmpeg \
+                || { echo "::error::ffmpeg could not be installed"; exit 1; }
+              exit 0
+            fi
+          fi
+          echo "$dir" >> "$GITHUB_PATH"
+          "$dir/ffmpeg" -hide_banner -version | head -n 1
       - name: Run against official Music Assistant dev
         env:
           MA_MOUNT_MODE: copy
